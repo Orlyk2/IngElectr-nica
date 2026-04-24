@@ -1,1 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ingeniería Electrónica</title>
 
+<style>
+body {margin:0; font-family:Arial; background:#0f172a; color:white; display:flex;}
+
+.sidebar {width:280px; background:#020617; padding:20px;}
+
+.sidebar button {
+width:100%;
+padding:10px;
+margin:5px 0;
+background:#1e293b;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.sidebar button:hover {background:#38bdf8;}
+
+.content {flex:1; padding:30px;}
+
+.card {
+background:#1e293b;
+padding:15px;
+border-radius:10px;
+margin:10px 0;
+}
+
+a {
+display:inline-block;
+margin-top:10px;
+padding:10px;
+background:#38bdf8;
+color:black;
+text-decoration:none;
+border-radius:5px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>⚡ Ingeniería Electrónica</h2>
+
+<button onclick="cargar('sem1')">Sem 1</button>
+<button onclick="cargar('sem2')">Sem 2</button>
+<button onclick="cargar('sem3')">Sem 3</button>
+<button onclick="cargar('sem4')">Sem 4</button>
+<button onclick="cargar('sem5')">Sem 5</button>
+<button onclick="cargar('sem6')">Sem 6</button>
+<button onclick="cargar('sem7')">Sem 7</button>
+<button onclick="cargar('sem8')">Sem 8</button>
+
+</div>
+
+<div class="content" id="contenido">
+<h1>Bienvenido</h1>
+<p>Selecciona un semestre</p>
+</div>
+
+<script>
+
+function materia(t,d,link){
+return `
+<div class="card">
+<h3>${t}</h3>
+<p>${d}</p>
+<a href="${link}">Entrar →</a>
+</div>`;
+}
+
+function cargar(s){
+
+let c=document.getElementById("contenido");
+
+/* SEM 1 */
+if(s=="sem1"){
+c.innerHTML=`
+<h1>📘 Semestre 1</h1>
+${materia("Cálculo I","Funciones, límites y derivadas aplicadas a señales eléctricas.","materias/calculo1.html")}
+${materia("Álgebra Lineal","Matrices usadas en circuitos y sistemas eléctricos.","materias/algebra.html")}
+${materia("Física I","Leyes de Newton y energía, base de la electrónica.","materias/fisica1.html")}
+${materia("Introducción a la Electrónica","Conceptos básicos de corriente, voltaje y resistencia.","materias/intro_electronica.html")}
+`;
+}
+
+/* SEM 2 */
+if(s=="sem2"){
+c.innerHTML=`
+<h1>📗 Semestre 2</h1>
+${materia("Cálculo II","Integrales aplicadas a señales eléctricas.","materias/calculo2.html")}
+${materia("Circuitos I","Análisis de circuitos eléctricos básicos.","materias/circuitos1.html")}
+${materia("Física II","Electromagnetismo aplicado a la electrónica.","materias/fisica2.html")}
+${materia("Programación","Lógica para sistemas embebidos.","materias/programacion.html")}
+`;
+}
+
+/* SEM 3 */
+if(s=="sem3"){
+c.innerHTML=`
+<h1>📙 Semestre 3</h1>
+${materia("Cálculo III","Funciones multivariables aplicadas a sistemas eléctricos.","materias/calculo3.html")}
+${materia("Circuitos II","Análisis avanzado de redes eléctricas.","materias/circuitos2.html")}
+${materia("Electrónica Analógica","Diodos, transistores y amplificadores.","materias/analogica.html")}
+${materia("Señales y Sistemas","Análisis de señales eléctricas.","materias/senales.html")}
+`;
+}
+
+/* SEM 4 */
+if(s=="sem4"){
+c.innerHTML=`
+<h1>📕 Semestre 4</h1>
+${materia("Ecuaciones Diferenciales","Modelado de sistemas dinámicos eléctricos.","materias/ecuaciones.html")}
+${materia("Electrónica Digital","Lógica digital y sistemas binarios.","materias/digital.html")}
+${materia("Microprocesadores","Arquitectura de CPUs y microcontroladores.","materias/micro.html")}
+${materia("Electromagnetismo","Campos eléctricos y magnéticos.","materias/emag.html")}
+`;
+}
+
+/* SEM 5 */
+if(s=="sem5"){
+c.innerHTML=`
+<h1>📓 Semestre 5</h1>
+${materia("Sistemas Embebidos","Diseño de sistemas electrónicos inteligentes.","materias/embebidos.html")}
+${materia("Control Automático","Sistemas de control y retroalimentación.","materias/control.html")}
+${materia("Electrónica de Potencia","Control de energía eléctrica.","materias/potencia.html")}
+${materia("Instrumentación","Sensores y medición electrónica.","materias/instrumentacion.html")}
+`;
+}
+
+/* SEM 6 */
+if(s=="sem6"){
+c.innerHTML=`
+<h1>📒 Semestre 6</h1>
+${materia("Robótica","Sistemas automáticos y control de movimiento.","materias/robotica.html")}
+${materia("Telecomunicaciones","Transmisión de señales y datos.","materias/telecom.html")}
+${materia("Procesamiento de Señales","Filtrado y análisis de señales.","materias/procesamiento.html")}
+${materia("Microcontroladores","Programación de hardware embebido.","materias/microcontroladores.html")}
+`;
+}
+
+/* SEM 7 */
+if(s=="sem7"){
+c.innerHTML=`
+<h1>📔 Semestre 7</h1>
+${materia("IoT","Internet de las cosas.","materias/iot.html")}
+${materia("Automatización","Procesos industriales automáticos.","materias/automatizacion.html")}
+${materia("Redes Industriales","Comunicación entre sistemas.","materias/redes.html")}
+${materia("Diseño Electrónico","Circuitos avanzados.","materias/diseno.html")}
+`;
+}
+
+/* SEM 8 */
+if(s=="sem8"){
+c.innerHTML=`
+<h1>📘 Semestre 8</h1>
+${materia("Proyecto de Grado","Aplicación de todo lo aprendido.","materias/proyecto.html")}
+${materia("Práctica Profesional","Experiencia en industria real.","materias/practica.html")}
+`;
+}
+
+}
+
+</script>
+
+</body>
+</html>
